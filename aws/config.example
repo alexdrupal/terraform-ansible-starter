@@ -1,0 +1,15 @@
+# Copy to aws/config (mounted as /root/.aws/config in the containers).
+# aws/config is git-ignored. Get the start URL / account / role from your
+# AWS access portal, or generate this with: aws configure sso
+
+[sso-session my-sso]
+sso_start_url = https://my-org.awsapps.com/start
+sso_region = eu-north-1
+sso_registration_scopes = sso:account:access
+
+[profile my-sso-profile]
+sso_session = my-sso
+sso_account_id = 123456789012
+sso_role_name = AdministratorAccess
+region = eu-north-1
+output = json

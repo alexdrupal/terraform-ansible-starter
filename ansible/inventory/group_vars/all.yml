@@ -1,0 +1,9 @@
+---
+# Variables applied to every host. Add <group>.yml next to this for group-specific vars.
+timezone: "UTC"
+
+common_packages:
+  - ca-certificates
+  - curl
+  - unzip
+  - htop

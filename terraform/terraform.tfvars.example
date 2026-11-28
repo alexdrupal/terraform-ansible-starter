@@ -1,0 +1,12 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is git-ignored.
+
+project      = "my-project"
+environment  = "dev"
+allowed_cidr = "x.x.x.x/32" # your public IP: curl -s https://checkip.amazonaws.com
+
+# aws_region      = "eu-north-1"
+# aws_profile     = "my-sso-profile"   # default: AWS_PROFILE env var
+# assume_role_arn = "arn:aws:iam::123456789012:role/TerraformExecutionRole"
+# scope           = "internal"
+# customer        = "internal"
+# instance_type   = "t3.micro"

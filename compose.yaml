@@ -1,0 +1,30 @@
+x-aws-env: &aws-env
+  # SSO profile from aws/config. Override with: AWS_PROFILE=other docker compose run ...
+  AWS_PROFILE: ${AWS_PROFILE:-my-sso-profile}
+
+services:
+  terraform:
+    build:
+      context: .
+      dockerfile: terraform.Dockerfile
+    volumes:
+      - ./terraform:/project
+      - ./ansible:/ansible
+      - ./aws:/root/.aws
+      - ./terraform-plugin-cache/:/root/.terraform.d/plugin-cache
+    environment:
+      <<: *aws-env
+      TF_PLUGIN_CACHE_DIR: /root/.terraform.d/plugin-cache
+
+  ansible:
+    build:
+      context: .
+      dockerfile: ansible.Dockerfile
+    volumes:
+      - ./ansible:/ansible
+      - ./terraform:/terraform
+      - ./aws:/root/.aws
+    environment:
+      <<: *aws-env
+      # /ansible is a bind mount (may be world-writable), so point at the cfg explicitly
+      ANSIBLE_CONFIG: /ansible/ansible.cfg
